@@ -19,7 +19,7 @@ class CIndexLoss(LossBase):
         self.sigma_temp = sigma_temp
     
     def forward(self, logits: torch.Tensor, t_target: torch.Tensor, c_target: torch.Tensor):
-        exp_time = calc_exp_time(logits, self.time_ruler)
+        exp_time = calc_exp_time(calc_sf(logits), self.time_ruler)
         assert t_target.ndim == c_target.ndim == exp_time.ndim == 1
         T_diff = t_target[:, None] - t_target[None, :]
         T_mask = T_diff < 0
